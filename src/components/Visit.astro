@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import site from '../content/site.json';
+import { photos } from '../assets/photos';
+const a = site.address;
+---
+<section id="visit" class="visit wrap" aria-labelledby="visit-title">
+  <Image
+    src={photos.exterior.src}
+    alt={photos.exterior.alt}
+    widths={[400, 800, 1120]}
+    sizes="(max-width: 900px) 100vw, 560px"
+    class="visit-photo"
+  />
+  <div class="visit-text stack">
+    <p class="eyebrow">Hours &amp; directions</p>
+    <h2 id="visit-title">Come in the back door</h2>
+    <p class="lede">We're on Business 65 in downtown Hollister. Park around back and you'll find the entrance.</p>
+    <dl class="facts">
+      {
+        site.hoursSummary.map((h) => (
+          <>
+            <dt>{h.days}</dt>
+            <dd>{h.hours}</dd>
+          </>
+        ))
+      }
+      <dt>Address</dt>
+      <dd>
+        <address>{a.street}, {a.city}, {a.region} {a.postal}</address>
+      </dd>
+      <dt>Phone</dt>
+      <dd><a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></dd>
+    </dl>
+    <div class="buttons visit-cta">
+      <a href={site.links.googleMaps} class="btn btn-primary">Open in Google Maps</a>
+      <a href={site.links.appleMaps} class="btn btn-outline">Open in Apple Maps</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: center;
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+  .visit-photo {
+    flex: 1 1 460px;
+    min-width: 0;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 326 / 312;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+  .visit-text {
+    flex: 1 1 400px;
+    min-width: 0;
+    gap: 18px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 24px;
+  }
+  .facts dt {
+    font-weight: 600;
+  }
+  .facts address {
+    font-style: normal;
+  }
+  .visit-cta {
+    margin-top: 6px;
+  }
+  @media (max-width: 900px) {
+    .visit {
+      gap: 32px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .visit-photo,
+    .visit-text {
+      flex-basis: 100%;
+      max-width: none;
+    }
+  }
+</style>

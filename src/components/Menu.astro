@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import site from '../content/site.json';
+import { photos } from '../assets/photos';
+
+type Item = { name: string; price: string; description?: string };
+const items = site.menu as Item[];
+---
+<section id="menu" class="menu wrap" aria-labelledby="menu-title">
+  <div class="menu-photos">
+    {
+      photos.menu.map((p) => (
+        <Image
+          src={p.src}
+          alt={p.alt}
+          widths={[300, 600]}
+          sizes="(max-width: 900px) 50vw, 300px"
+          class="menu-photo"
+        />
+      ))
+    }
+  </div>
+  <div class="menu-text stack">
+    <p class="eyebrow">Made fresh, right here</p>
+    <h2 id="menu-title">From the deli</h2>
+    <p class="lede">Bread baked in house, soup made every day, and meats and cheeses by the pound.</p>
+    <ul class="items">
+      {
+        items.map((item) => (
+          <li>
+            <div class="item-row">
+              <span class="serif item-name">{item.name}</span>
+              <span class="item-price">{item.price}</span>
+            </div>
+            {item.description && <p class="item-desc">{item.description}</p>}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="buttons menu-cta">
+      <a href={site.links.order} class="btn btn-primary">Full menu &amp; ordering</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: center;
+    padding-bottom: 96px;
+  }
+  .menu-photos {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .menu-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .menu-text {
+    flex: 1 1 440px;
+    min-width: 0;
+    gap: 14px;
+  }
+  .items {
+    margin-top: 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .items li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .item-name {
+    font-size: 19px;
+  }
+  .item-desc {
+    margin-top: 2px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .menu-cta {
+    margin-top: 10px;
+  }
+  @media (max-width: 900px) {
+    .menu {
+      gap: 40px;
+      padding-bottom: 72px;
+    }
+    .menu-photos,
+    .menu-text {
+      flex-basis: 100%;
+    }
+  }
+</style>

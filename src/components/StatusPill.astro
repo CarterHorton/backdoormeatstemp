@@ -1,0 +1,128 @@
+---
+import site from '../content/site.json';
+// Static fallback (no JS): a neutral pill with the regular hours.
+// The script below swaps in live Open/Closed text in America/Chicago time.
+const summary = `${site.hoursSummary[0].days}, ${site.hoursSummary[0].hours}`;
+---
+<p class="status-row" data-status-row>
+  <span class="pill" data-state="unknown" data-status>
+    <span class="dot" aria-hidden="true"></span>
+    <span data-status-text>{summary}</span>
+  </span>
+  <span class="status-hours" data-status-hours hidden>{summary}</span>
+</p>
+
+<script is:inline type="application/json" id="hours-data" set:html={JSON.stringify({ tz: site.timezone, hours: site.hours })}></script>
+
+<script>
+  type Day = { open: string; close: string } | null;
+  const data = JSON.parse(document.getElementById('hours-data')!.textContent || '{}') as {
+    tz: string;
+    hours: Record<string, Day>;
+  };
+  const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  const toMin = (hm: string) => {
+    const [h, m] = hm.split(':').map(Number);
+    return h * 60 + m;
+  };
+  const fmt = (hm: string) => {
+    const [h, m] = hm.split(':').map(Number);
+    const h12 = h % 12 || 12;
+    return `${h12}${m ? ':' + String(m).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`;
+  };
+
+  function nowInZone(tz: string) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz,
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(new Date());
+    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+    return { day: LABELS.indexOf(get('weekday')), minutes: Number(get('hour')) * 60 + Number(get('minute')) };
+  }
+
+  function status() {
+    const { day, minutes } = nowInZone(data.tz);
+    const today = data.hours[DAYS[day]];
+    if (today && minutes >= toMin(today.open) && minutes < toMin(today.close)) {
+      return { open: true, text: `Open now · until ${fmt(today.close)}` };
+    }
+    if (today && minutes < toMin(today.open)) {
+      return { open: false, text: `Closed · opens today ${fmt(today.open)}` };
+    }
+    for (let i = 1; i <= 7; i++) {
+      const d = (day + i) % 7;
+      const next = data.hours[DAYS[d]];
+      if (next) {
+        const when = i === 1 ? 'tomorrow' : LABELS[d];
+        return { open: false, text: `Closed · opens ${when} ${fmt(next.open)}` };
+      }
+    }
+    return { open: false, text: 'Closed' };
+  }
+
+  function render() {
+    const pill = document.querySelector<HTMLElement>('[data-status]');
+    const text = document.querySelector<HTMLElement>('[data-status-text]');
+    const hours = document.querySelector<HTMLElement>('[data-status-hours]');
+    if (!pill || !text) return;
+    try {
+      const s = status();
+      pill.dataset.state = s.open ? 'open' : 'closed';
+      text.textContent = s.text;
+      hours?.removeAttribute('hidden');
+    } catch {
+      /* keep the static fallback */
+    }
+  }
+
+  render();
+  setInterval(render, 60_000);
+</script>
+
+<style>
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 15px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    background: var(--closed-bg);
+    color: var(--closed-text);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--closed-dot);
+    display: inline-block;
+  }
+  .pill[data-state='unknown'] .dot {
+    display: none;
+  }
+  .pill[data-state='open'] {
+    background: var(--status-bg);
+    color: var(--status-text);
+  }
+  .pill[data-state='open'] .dot {
+    background: var(--status-dot);
+  }
+  .status-hours {
+    color: var(--ink-muted);
+  }
+  .status-hours[hidden] {
+    display: none;
+  }
+</style>

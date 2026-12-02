@@ -1,0 +1,53 @@
+---
+import site from '../content/site.json';
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-name">{site.name} · Est. {site.established} · {site.city}</p>
+    <nav aria-label="Footer" class="footer-nav">
+      <a href="#menu">Menu</a>
+      <a href="#visit">Hours</a>
+      <a href={site.links.facebook}>Facebook</a>
+    </nav>
+    <!-- Required while this is a demo. Remove the photo note once every photo is replaced. -->
+    <p class="demo-note">Demo site by Carter Horton. Not the official site. Photos are temporary stand-ins.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--footer-text);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 36px;
+    padding-bottom: 36px;
+    font-size: 14px;
+  }
+  .footer-name {
+    color: var(--paper);
+  }
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+  .footer-nav a {
+    color: var(--paper);
+    padding: 10px 0;
+  }
+  .footer-nav a:hover {
+    color: var(--footer-text);
+  }
+  .footer-nav a:focus-visible {
+    outline-color: var(--paper);
+  }
+  .demo-note {
+    width: 100%;
+  }
+</style>

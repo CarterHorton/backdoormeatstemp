@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import site from '../content/site.json';
+import { photos } from '../assets/photos';
+---
+<header class="site-header wrap">
+  <a href="#top" class="logo-link">
+    <Image src={photos.logo.src} alt={photos.logo.alt} width={60} height={60} densities={[1, 2]} class="logo" />
+  </a>
+  <nav aria-label="Main" class="nav">
+    <a href="#menu">Menu</a>
+    <a href="#inside">Inside</a>
+    <a href="#visit">Hours &amp; directions</a>
+    <a href={site.links.order} class="btn btn-primary nav-order">Order online</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 20px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .logo-link {
+    display: inline-flex;
+    border-radius: 50%;
+  }
+  .logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .nav a:not(.btn) {
+    text-decoration: none;
+    padding: 10px 0;
+  }
+  .nav-order {
+    padding: 11px 20px;
+    font-weight: 500;
+  }
+  @media (max-width: 600px) {
+    .nav {
+      gap: 4px 18px;
+    }
+    .nav-order {
+      display: none; /* the hero's "Order for pickup" sits right below */
+    }
+  }
+</style>

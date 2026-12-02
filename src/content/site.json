@@ -1,0 +1,43 @@
+{
+  "name": "Back Door Meats",
+  "tagline": "Like stepping back in time, where life is slower.",
+  "eyebrow": "Bakery · Delicatessen · Market",
+  "established": 2024,
+  "city": "Hollister, Missouri",
+  "address": {
+    "street": "2043 S Business Hwy 65, Unit A",
+    "city": "Hollister",
+    "region": "MO",
+    "postal": "65672"
+  },
+  "phone": { "display": "(417) 593-6221", "tel": "+14175936221" },
+  "timezone": "America/Chicago",
+  "hoursNote": "Owner to confirm: one listing says 5pm.",
+  "hours": {
+    "sun": null,
+    "mon": null,
+    "tue": { "open": "10:00", "close": "16:00" },
+    "wed": { "open": "10:00", "close": "16:00" },
+    "thu": { "open": "10:00", "close": "16:00" },
+    "fri": { "open": "10:00", "close": "16:00" },
+    "sat": { "open": "10:00", "close": "16:00" }
+  },
+  "hoursSummary": [
+    { "days": "Tue–Sat", "hours": "10am–4pm" },
+    { "days": "Sun–Mon", "hours": "Closed" }
+  ],
+  "links": {
+    "order": "https://www.toasttab.com/local/order/back-door-meats-2043-s-business-highway-65-unt-a",
+    "facebook": "https://www.facebook.com/eatbackdoormeats/",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Back+Door+Meats+2043+S+Business+Hwy+65+Hollister+MO",
+    "appleMaps": "https://maps.apple.com/?q=Back+Door+Meats&address=2043+S+Business+Hwy+65,+Hollister,+MO+65672"
+  },
+  "menuNote": "Prices from the online menu. Owner to confirm.",
+  "menu": [
+    { "name": "Back Door Gobbler", "price": "$7.00", "description": "Deep fried turkey, Duke's mayo, tomato, salt & pepper" },
+    { "name": "Back Door Beef", "price": "$9.50", "description": "BBQ roast beef, Kinder's BBQ, creamy horseradish, sharp cheddar" },
+    { "name": "Ozark Italian", "price": "$9.50" },
+    { "name": "The Heartbreaker", "price": "$13.00" },
+    { "name": "Soup & salad", "price": "$9.99" }
+  ]
+}

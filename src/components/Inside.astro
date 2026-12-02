@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '../assets/photos';
+
+const cards = [
+  {
+    title: 'Lunch with friends',
+    text: 'Pull a few tables together, order a round of sandwiches and stay for a game.',
+    photo: photos.insideFriends,
+    placeholder: 'Photo coming soon: friends at a big table',
+  },
+  {
+    title: 'A quiet place to work',
+    text: 'Bring your laptop or a book and settle in for the afternoon.',
+    photo: photos.insideWork,
+    placeholder: 'Photo coming soon: a window seat or the bookshelf',
+  },
+  {
+    title: 'A drink and a bite',
+    text: 'Meeting someone? Grab a drink and something from the bakery case by the register.',
+    photo: photos.insideDrink,
+    placeholder: '',
+  },
+];
+---
+<section id="inside" class="inside" aria-labelledby="inside-title">
+  <div class="wrap inside-inner">
+    <div class="intro stack">
+      <p class="eyebrow">Stay a while</p>
+      <h2 id="inside-title">A place to eat together</h2>
+      <p class="lede">
+        Pick a book off the shelf or a board game for the table. However you come in, there's a spot for you.
+      </p>
+    </div>
+    <ul class="cards">
+      {
+        cards.map((c) => (
+          <li class="card stack">
+            {c.photo ? (
+              <Image
+                src={c.photo.src}
+                alt={c.photo.alt}
+                widths={[400, 800]}
+                sizes="(max-width: 900px) 100vw, 400px"
+                class="card-photo"
+              />
+            ) : (
+              <div class="card-photo placeholder" role="img" aria-label={c.placeholder}>
+                {c.placeholder}
+              </div>
+            )}
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .inside {
+    background: var(--band);
+  }
+  .inside-inner {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+  .intro {
+    max-width: 640px;
+    margin-bottom: 40px;
+    gap: 12px;
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px 24px;
+  }
+  .card {
+    gap: 14px;
+  }
+  .card p {
+    color: var(--ink-muted);
+  }
+  .card-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .placeholder {
+    background: var(--placeholder);
+    color: var(--placeholder-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    font-weight: 500;
+  }
+  @media (max-width: 600px) {
+    .inside-inner {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
